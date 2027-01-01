@@ -1,5 +1,5 @@
 {
-  "version": "2027-01-01-2798",
+  "version": "2027-01-01-8628",
   "builds": [
     {
       "id": "b1",
@@ -23,7 +23,9 @@
       "name": "雙劍 – 無名版",
       "roles": [
         "offense_goose",
-        "offense_wall"
+        "defense_wall",
+        "defense_goose",
+        "tree_stage"
       ],
       "recommended": false,
       "xinfa": [
@@ -33,7 +35,7 @@
         "月湧"
       ],
       "note": "⚠️ 傷害較血爆流低",
-      "img": ""
+      "img": "./assets/gifs/雙劍無名.png"
     },
     {
       "id": "b3",
@@ -123,7 +125,7 @@
         "丹心"
       ],
       "note": "",
-      "img": ""
+      "img": "./assets/gifs/進攻陌九.png"
     },
     {
       "id": "b8",
@@ -202,7 +204,7 @@
       "side": "atk",
       "title": "進攻 — 牆階段站位",
       "desc": "可於編輯模式補充站位說明與 GitHub 圖片路徑。",
-      "img": ""
+      "img": "./assets/gifs/進攻牆站位.png"
     },
     {
       "id": "p2",
@@ -229,15 +231,15 @@
       "id": "p5",
       "side": "def",
       "title": "防守 — 鵝階段站位",
-      "desc": "可於編輯模式補充站位說明與 GitHub 圖片路徑。",
-      "img": ""
+      "desc": "理想位置",
+      "img": "./assets/gifs/守鵝.png"
     },
     {
       "id": "p6",
       "side": "def",
       "title": "防守 — 樹階段站位",
-      "desc": "可於編輯模式補充站位說明與 GitHub 圖片路徑。",
-      "img": ""
+      "desc": "理想位置",
+      "img": "./assets/gifs/守樹.png"
     }
   ],
   "tactics": [
@@ -245,27 +247,39 @@
       "id": "t1",
       "title": "🏯 屋頂制高點（人牆階段也適用）",
       "desc": "跳到屋頂等待時機，配合隊友集中開一波爆發，站位較安全且能打中較多敵人。",
-      "img": "./assets/gifs/roof_ult.gif"
+      "img": "./assets/gifs/屋頂九大.gif"
     },
     {
       "id": "t2",
       "title": "🌲 樹頂切入點（抬樹階段）",
-      "desc": "站上樹頂觀察戰況，等待時機直接切入「抬樹」階段進行收割與干擾。",
-      "img": ""
+      "desc": "站上樹頂觀察戰況，等待時機直接切入「抬樹」階段",
+      "img": "./assets/gifs/樹1.gif"
     }
   ],
   "gear": [
     {
       "id": "g1",
       "title": "🛡️ 全武學必帶",
-      "desc": "盔甲：（待補充）",
-      "img": ""
+      "desc": "盔甲：武學減傷45%",
+      "img": "./assets/gifs/盔減.png"
     },
     {
       "id": "g2",
-      "title": "🎵 翊翊（必帶）",
-      "desc": "環：（待補充）\n佩：（待補充）",
-      "img": ""
+      "title": "🎵 翊翊環定音（必帶）",
+      "desc": "環",
+      "img": "./assets/gifs/鼓環.png"
+    },
+    {
+      "id": "g_1798841711623",
+      "title": "🎵 翊翊佩定音（必帶）",
+      "img": "./assets/gifs/鼓佩.png",
+      "desc": ""
+    },
+    {
+      "id": "g_1798841750356",
+      "title": "通用防具套裝",
+      "img": "./assets/gifs/通用防套.png",
+      "desc": "不知道帶什麼就帶這, 一定有用"
     }
   ]
 }
