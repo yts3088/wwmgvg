@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>燕雲十六聲｜百業戰實戰攻略（GitHub Pages 同步版）</title>
+<style>
+  :root {
+    --bg-dark: #121817;
+    --bg-card: #1b2422;
+    --bg-panel: #222e2b;
+    --gold: #d4af37;
+    --gold-light: #f3e5ab;
+    --jade: #3a8e7e;
+    --jade-light: #6ec4b4;
+    --crimson: #b83b3b;
+    --text-main: #e8eceb;
+    --text-muted: #9eb0ac;
+    --border-gold: rgba(212, 175, 55, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(circle at 20% 20%, rgba(58, 142, 126, 0.12) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 70px;
+  }
+  header {
+    text-align: center;
+    padding: 40px 20px 28px;
+    border-bottom: 1px solid var(--border-gold);
+    background: linear-gradient(180deg, rgba(18,24,23,0.95) 0%, rgba(27,36,34,0.8) 100%);
+  }
+  .subtitle {
+    color: var(--jade-light);
+    letter-spacing: 4px;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 2.3rem;
+    color: var(--gold);
+    letter-spacing: 6px;
+    text-shadow: 0 2px 12px rgba(212, 175, 55, 0.3);
+  }
+  .data-toolbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .tool-btn {
+    background: rgba(34, 46, 43, 0.9);
+    color: var(--text-main);
+    border: 1px solid var(--border-gold);
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .tool-btn:hover {
+    background: var(--jade);
+    border-color: var(--gold);
+    color: #fff;
+  }
+  .status-pill {
+    font-size: 0.78rem;
+    color: var(--jade-light);
+    background: rgba(18, 24, 23, 0.85);
+    border: 1px solid rgba(110, 196, 180, 0.4);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .status-pill.warn {
+    color: #f0c674;
+    border-color: rgba(240, 198, 116, 0.6);
+  }
+
+  .nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px auto;
+    flex-wrap: wrap;
+    padding: 0 16px;
+  }
+  .tab-btn {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border-gold);
+    padding: 10px 24px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.25s;
+    font-family: inherit;
+    letter-spacing: 2px;
+  }
+  .tab-btn:hover, .tab-btn.active {
+    background: linear-gradient(135deg, var(--jade) 0%, #266357 100%);
+    color: #fff;
+    border-color: var(--gold);
+    box-shadow: 0 4px 12px rgba(58, 142, 126, 0.35);
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .toolbar-tip {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+  .toolbar-tip code {
+    color: var(--gold-light);
+    background: rgba(255,255,255,0.06);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .filter-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-chip {
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid #3c4d49;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .filter-chip.active {
+    background: var(--gold);
+    color: #121817;
+    font-weight: bold;
+    border-color: var(--gold);
+  }
+  .btn-add-build {
+    background: linear-gradient(135deg, var(--gold) 0%, #b59224 100%);
+    color: #121817;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.92rem;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 3px 10px rgba(212, 175, 55, 0.25);
+  }
+
+  .build-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 20px;
+  }
+  .build-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .build-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .build-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .build-title { color: var(--gold-light); font-size: 1.2rem; font-weight: bold; }
+  .tag-rec {
+    background: var(--crimson);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .role-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .role-tag {
+    font-size: 0.74rem;
+    color: var(--jade-light);
+    background: rgba(58, 142, 126, 0.16);
+    border: 1px solid rgba(58, 142, 126, 0.45);
+    padding: 2px 8px;
+    border-radius: 12px;
+  }
+  .card-actions, .item-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--text-muted);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .icon-btn:hover {
+    color: #fff;
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.2);
+  }
+  .icon-btn.del:hover {
+    border-color: #ff6b6b;
+    background: rgba(184, 59, 59, 0.45);
+  }
+  .xinfa-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .xinfa-pill {
+    background: var(--bg-panel);
+    border: 1px solid var(--jade);
+    color: var(--text-main);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+  }
+  .build-note {
+    font-size: 0.88rem;
+    color: #f0c674;
+    background: rgba(212, 175, 55, 0.1);
+    padding: 8px 12px;
+    border-left: 3px solid var(--gold);
+    margin-bottom: 12px;
+    white-space: pre-wrap;
+  }
+
+  /* 靜態 GitHub 媒體呈現區 */
+  .media-box {
+    margin-top: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 6px;
+    background: rgba(18, 24, 23, 0.75);
+    padding: 10px;
+    position: relative;
+  }
+  .media-box img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    display: block;
+    cursor: zoom-in;
+  }
+  .media-caption {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    word-break: break-all;
+  }
+  .media-badge {
+    background: rgba(58, 142, 126, 0.88);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .media-missing {
+    padding: 14px;
+    text-align: center;
+    color: #f0c674;
+    font-size: 0.84rem;
+    border: 1px dashed rgba(240, 198, 116, 0.5);
+    border-radius: 4px;
+  }
+  .media-empty {
+    padding: 12px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    border: 1px dashed rgba(255,255,255,0.14);
+    border-radius: 4px;
+  }
+
+  .tactic-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .tactic-box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .tactic-box h2 {
+    color: var(--gold);
+    border-left: 4px solid var(--jade);
+    padding-left: 12px;
+  }
+  .tactic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .tactic-item {
+    background: var(--bg-panel);
+    padding: 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tactic-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .tactic-item h4 { color: var(--jade-light); font-size: 1.05rem; }
+  .tactic-item p { font-size: 0.92rem; white-space: pre-wrap; margin-bottom: 8px; }
+
+  .pos-side-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-right: 6px;
+    font-weight: bold;
+  }
+  .pos-side-tag.atk {
+    background: rgba(184, 59, 59, 0.25);
+    color: #ff9c9c;
+    border: 1px solid rgba(184, 59, 59, 0.6);
+  }
+  .pos-side-tag.def {
+    background: rgba(58, 142, 126, 0.25);
+    color: var(--jade-light);
+    border: 1px solid rgba(58, 142, 126, 0.6);
+  }
+
+  /* 編輯器面板（僅管理員/編輯模式顯示） */
+  .editor-drawer {
+    display: none;
+    background: rgba(27, 36, 34, 0.98);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 0 auto 20px;
+    max-width: 1100px;
+  }
+  .editor-drawer.open { display: block; }
+  .editor-drawer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .editor-drawer h3 { color: var(--gold-light); font-size: 1rem; }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.78);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--bg-card);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 520px;
+    padding: 24px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal h3 {
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-size: 1.25rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 8px;
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--jade-light);
+    margin-bottom: 5px;
+  }
+  .form-group input[type="text"],
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    border: 1px solid #3c4d49;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+  .form-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .checkbox-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+  .checkbox-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-main);
+    margin: 0;
+    cursor: pointer;
+  }
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  /* 燈箱放大看 GIF / 圖片 */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 1200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 95vw;
+    max-height: 82vh;
+    border-radius: 6px;
+    border: 1px solid var(--gold);
+  }
+  .lightbox-caption {
+    color: var(--gold-light);
+    font-size: 0.92rem;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--jade);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 24px;
+    font-size: 0.9rem;
+    border: 1px solid var(--gold);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+    z-index: 1300;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">燕雲十六聲 ‧ 幫派團戰實戰手冊</div>
+  <h1>百業戰心法與走位攻略</h1>
+  <div class="data-toolbar">
+    <span class="status-pill" id="syncStatus">同步來源：內建預設資料</span>
+    <button class="tool-btn" id="toggleEditBtn" onclick="toggleEditMode()">🔒 編輯模式：關閉</button>
+    <button class="tool-btn" id="exportConfigBtn" style="display:none" onclick="downloadGuideJson()">⬇ 下載 guide.json（推上 GitHub）</button>
+  </div>
+</header>
+
+<div class="editor-drawer" id="editorDrawer">
+  <div class="editor-drawer-top">
+    <h3>管理員編輯模式（改完後請下載 <code>guide.json</code> 覆蓋 GitHub 儲存庫根目錄）</h3>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="tool-btn" onclick="openBuildModal()">＋ 新增流派</button>
+      <button class="tool-btn" onclick="resetToDefault()">↺ 還原內建預設</button>
+    </div>
+  </div>
+  <p class="toolbar-tip" style="text-align:left; margin:0;">
+    圖片／GIF 路徑請填 GitHub 儲存庫內的相對路徑（例如 <code>./assets/gifs/dual_blood.gif</code>），這樣每位團友在任何時間都會看到完全相同的流派與動圖。
+  </p>
+</div>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('builds', this)">武學流派配置</button>
+  <button class="tab-btn" onclick="switchTab('positions', this)">攻守站位</button>
+  <button class="tab-btn" onclick="switchTab('tactics', this)">實戰走位</button>
+  <button class="tab-btn" onclick="switchTab('gear', this)">定音, 裝備, 奇術</button>
+</div>
+
+<div class="container">
+  <p class="toolbar-tip">
+    所有訪客預設讀取同份 <code>./guide.json</code> 與 <code>./assets/gifs/...</code> 靜態檔（加上版本參數避免快取殘留），確保每個人看到的內容一致。
+  </p>
+
+  <!-- Tab 1: 武學流派配置 -->
+  <div id="builds" class="section active">
+    <div class="filter-bar">
+      <div class="filter-group">
+        <span>快速篩選：</span>
+        <button class="filter-chip active" onclick="filterBuilds('all', this)">全部流派</button>
+        <button class="filter-chip" onclick="filterBuilds('offense_goose', this)">進攻(鵝)</button>
+        <button class="filter-chip" onclick="filterBuilds('offense_wall', this)">進攻(牆)</button>
+        <button class="filter-chip" onclick="filterBuilds('defense_wall', this)">防守(牆)</button>
+        <button class="filter-chip" onclick="filterBuilds('defense_goose', this)">防守(鵝)</button>
+        <button class="filter-chip" onclick="filterBuilds('tree_def', this)">樹階段(守)</button>
+        <button class="filter-chip" onclick="filterBuilds('tree_stage', this)">樹階段(攻守通用)</button>
+      </div>
+      <button class="btn-add-build edit-only" style="display:none" onclick="openBuildModal()">＋ 新增流派</button>
+    </div>
+    <div class="build-grid" id="buildGrid"></div>
+  </div>
+
+  <!-- Tab 2: 攻守站位 -->
+  <div id="positions" class="section">
+    <div class="tactic-box">
+      <div class="tactic-box-header">
+        <h2>攻守階段站位圖（牆 / 鵝 / 樹）</h2>
+        <button class="btn-add-build edit-only" style="display:none" onclick="openItemModal('positions')">＋ 新增站位</button>
+      </div>
+      <div class="tactic-grid" id="positionsGrid"></div>
+    </div>
+  </div>
+
+  <!-- Tab 3: 實戰走位 -->
+  <div id="tactics" class="section">
+    <div class="tactic-box">
+      <div class="tactic-box-header">
+        <h2>九劍開大絕走位技巧（GitHub 靜態 GIF）</h2>
+        <button class="btn-add-build edit-only" style="display:none" onclick="openItemModal('tactics')">＋ 新增走位</button>
+      </div>
+      <div class="tactic-grid" id="tacticsGrid"></div>
+    </div>
+  </div>
+
+  <!-- Tab 4: 定音, 裝備, 奇術 -->
+  <div id="gear" class="section">
+    <div class="tactic-box">
+      <div class="tactic-box-header">
+        <h2>定音, 裝備, 奇術配置</h2>
+        <button class="btn-add-build edit-only" style="display:none" onclick="openItemModal('gear')">＋ 新增配置</button>
+      </div>
+      <div class="tactic-grid" id="gearGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 流派 Modal -->
+<div class="modal-backdrop" id="buildModal">
+  <div class="modal">
+    <h3 id="buildModalTitle">編輯流派</h3>
+    <input type="hidden" id="editBuildId">
+    <div class="form-group">
+      <label>流派名稱</label>
+      <input type="text" id="buildNameInput" placeholder="例如：雙劍 – 血爆流">
+    </div>
+    <div class="form-group">
+      <label>GitHub 圖片／GIF 路徑（與此流派綁定）</label>
+      <input type="text" id="buildImgInput" placeholder="./assets/gifs/dual_blood.gif">
+      <div class="form-hint">請填相對路徑（如 <code>./assets/gifs/xxx.gif</code>），不要用本機 <code>C:\</code> 或 <code>blob:</code>。</div>
+    </div>
+    <div class="form-group">
+      <label>適用階段／分類（可複選）</label>
+      <div class="checkbox-row">
+        <label><input type="checkbox" id="roleOffenseGoose" value="offense_goose"> 進攻(鵝)</label>
+        <label><input type="checkbox" id="roleOffenseWall" value="offense_wall"> 進攻(牆)</label>
+        <label><input type="checkbox" id="roleDefenseWall" value="defense_wall"> 防守(牆)</label>
+        <label><input type="checkbox" id="roleDefenseGoose" value="defense_goose"> 防守(鵝)</label>
+        <label><input type="checkbox" id="roleTreeDef" value="tree_def"> 樹階段(守)</label>
+        <label><input type="checkbox" id="roleTreeStage" value="tree_stage"> 樹階段(攻守通用)</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label><input type="checkbox" id="buildRecInput"> 標記為「★ 較優推薦」</label>
+    </div>
+    <div class="form-group">
+      <label>心法配置（逗號 , 或頓號 、 分隔）</label>
+      <input type="text" id="buildXinfaInput" placeholder="無名心法, 劍氣縱橫, 凝神章, 斷石 / 丹心">
+    </div>
+    <div class="form-group">
+      <label>備註說明</label>
+      <textarea id="buildNoteInput" rows="3"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="tool-btn" onclick="closeModal('buildModal')">取消</button>
+      <button class="btn-add-build" onclick="saveBuild()">套用至草稿</button>
+    </div>
+  </div>
+</div>
+
+<!-- 攻守站位 / 實戰走位 / 定音,裝備,奇術 Modal -->
+<div class="modal-backdrop" id="itemModal">
+  <div class="modal">
+    <h3 id="itemModalTitle">編輯項目</h3>
+    <input type="hidden" id="itemType">
+    <input type="hidden" id="itemId">
+    <div class="form-group" id="sideGroup" style="display:none;">
+      <label>攻守陣營</label>
+      <select id="itemSideInput">
+        <option value="atk">進攻</option>
+        <option value="def">防守</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>標題</label>
+      <input type="text" id="itemTitleInput">
+    </div>
+    <div class="form-group">
+      <label>GitHub 圖片／GIF 路徑</label>
+      <input type="text" id="itemImgInput" placeholder="./assets/gifs/roof_ult.gif">
+      <div class="form-hint">請填 GitHub 儲存庫內的相對路徑（如 <code>./assets/gifs/xxx.gif</code>）。</div>
+    </div>
+    <div class="form-group">
+      <label>說明內容</label>
+      <textarea id="itemDescInput" rows="3"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="tool-btn" onclick="closeModal('itemModal')">取消</button>
+      <button class="btn-add-build" onclick="saveItem()">套用至草稿</button>
+    </div>
+  </div>
+</div>
+
+<!-- 燈箱放大 -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="放大預覽">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const GUIDE_JSON_URL = './guide.json';
+let editMode = false;
+let currentFilter = 'all';
+
+const ROLE_LABELS = {
+  offense_goose: '進攻(鵝)',
+  offense_wall: '進攻(牆)',
+  defense_wall: '防守(牆)',
+  defense_goose: '防守(鵝)',
+  tree_def: '樹階段(守)',
+  tree_stage: '樹階段(攻守通用)'
+};
+
+const DEFAULT_GUIDE = {
+  version: '2026-12-31',
+  builds: [
+    { id: 'b1', name: '雙劍 – 血爆流', roles: ['offense_goose', 'offense_wall'], recommended: true, xinfa: ['無名心法', '劍氣縱橫', '凝神章', '斷石 / 丹心'], note: '', img: '' },
+    { id: 'b2', name: '雙劍 – 無名版', roles: ['offense_goose', 'offense_wall'], recommended: false, xinfa: ['無名心法', '凝神章', '威猛歌 / 燈兒亮', '斷石 / 易水 / 丹心'], note: '⚠️ 威猛歌 + 斷石 傷害最高，但需持續使用「陰陽步 + 佩定音（回耐）」，比較吃操作技巧。', img: '' },
+    { id: 'b3', name: '無名劍奶', roles: ['defense_wall', 'defense_goose', 'tree_def', 'tree_stage'], recommended: false, xinfa: ['無名心法', '月涌方圓 / 燈兒亮', '丹心', '怒斬馬'], note: '', img: '' },
+    { id: 'b4', name: '純無名', roles: ['offense_goose', 'offense_wall'], recommended: false, xinfa: ['無名心法', '月湧', '威猛歌', '千山'], note: '', img: '' },
+    { id: 'b5', name: '翊翊', roles: ['defense_wall', 'defense_goose', 'tree_def', 'tree_stage'], recommended: false, xinfa: ['相和歌', '斷石 / 易水', '風知意', '弦墨篇'], note: '', img: '' },
+    { id: 'b6', name: '進攻威威', roles: ['offense_goose', 'offense_wall'], recommended: false, xinfa: ['山河絕韻', '磐石訣', '怒斬馬 / 威猛歌 / 穿喉訣', '丹心'], note: '', img: '' },
+    { id: 'b7', name: '進攻陌九（人牆 / 鵝 階段）', roles: ['offense_goose', 'offense_wall'], recommended: false, xinfa: ['山河絕韻', '明晦 / 劍氣縱橫 / 燈兒亮', '怒斬馬', '丹心'], note: '', img: '' },
+    { id: 'b8', name: '防守陌九 / 進攻樹階段陌九', roles: ['defense_wall', 'defense_goose', 'tree_def', 'tree_stage'], recommended: false, xinfa: ['劍氣縱橫', '燈兒亮 / 明晦 / 斷石', '怒斬馬', '丹心'], note: '', img: '' },
+    { id: 'b9', name: '拳甲', roles: ['offense_goose', 'offense_wall'], recommended: false, xinfa: ['扶搖直上', '斷石 / 丹心', '明晦', '擒天勢'], note: '', img: '' },
+    { id: 'b10', name: '進攻九九', roles: ['offense_goose', 'offense_wall'], recommended: false, xinfa: ['劍氣縱橫', '凝神章', '月湧', '逐狼心經 / 丹心'], note: '', img: '' },
+    { id: 'b11', name: '破竹風', roles: ['offense_goose', 'offense_wall'], recommended: false, xinfa: ['忘川絕響', '易水歌 / 丹心', '心彌泥魚', '斷石'], note: '', img: '' }
+  ],
+  positions: [
+    { id: 'p1', side: 'atk', title: '進攻 — 牆階段站位', desc: '可於編輯模式補充站位說明與 GitHub 圖片路徑。', img: '' },
+    { id: 'p2', side: 'atk', title: '進攻 — 鵝階段站位', desc: '可於編輯模式補充站位說明與 GitHub 圖片路徑。', img: '' },
+    { id: 'p3', side: 'atk', title: '進攻 — 樹階段站位', desc: '可於編輯模式補充站位說明與 GitHub 圖片路徑。', img: '' },
+    { id: 'p4', side: 'def', title: '防守 — 牆階段站位', desc: '可於編輯模式補充站位說明與 GitHub 圖片路徑。', img: '' },
+    { id: 'p5', side: 'def', title: '防守 — 鵝階段站位', desc: '可於編輯模式補充站位說明與 GitHub 圖片路徑。', img: '' },
+    { id: 'p6', side: 'def', title: '防守 — 樹階段站位', desc: '可於編輯模式補充站位說明與 GitHub 圖片路徑。', img: '' }
+  ],
+  tactics: [
+    { id: 't1', title: '🏯 屋頂制高點（人牆階段也適用）', desc: '跳到屋頂等待時機，配合隊友集中開一波爆發，站位較安全且能打中較多敵人。', img: '' },
+    { id: 't2', title: '🌲 樹頂切入點（抬樹階段）', desc: '站上樹頂觀察戰況，等待時機直接切入「抬樹」階段進行收割與干擾。', img: '' }
+  ],
+  gear: [
+    { id: 'g1', title: '🛡️ 全武學必帶', desc: '盔甲：（待補充）', img: '' },
+    { id: 'g2', title: '🎵 翊翊（必帶）', desc: '環：（待補充）\n佩：（待補充）', img: '' }
+  ]
+};
+
+let guideData = JSON.parse(JSON.stringify(DEFAULT_GUIDE));
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function normalizeAssetPath(rawPath) {
+  const p = String(rawPath || '').trim();
+  if (!p) return '';
+  if (/^(blob:|data:|file:)/i.test(p)) return '';
+  if (/^https?:\/\//i.test(p)) return p;
+  if (p.startsWith('./') || p.startsWith('/')) return p;
+  return './' + p.replace(/^\.?\//, '');
+}
+
+function withVersionParam(url, ver) {
+  if (!url) return '';
+  const sep = url.includes('?') ? '&' : '?';
+  return `${url}${sep}v=${encodeURIComponent(ver || '1')}`;
+}
+
+async function loadGuideFromGitHub() {
+  const statusEl = document.getElementById('syncStatus');
+  try {
+    const res = await fetch(`${GUIDE_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data || !Array.isArray(data.builds)) throw new Error('Invalid JSON');
+    guideData = {
+      version: data.version || new Date().toISOString().slice(0, 10),
+      builds: data.builds,
+      positions: Array.isArray(data.positions) ? data.positions : [],
+      tactics: Array.isArray(data.tactics) ? data.tactics : [],
+      gear: Array.isArray(data.gear) ? data.gear : []
+    };
+    statusEl.textContent = `已同步 guide.json（版本：${guideData.version}）`;
+    statusEl.classList.remove('warn');
+  } catch (e) {
+    statusEl.textContent = '未偵測到 guide.json，顯示內建預設資料';
+    statusEl.classList.add('warn');
+  }
+  renderAll();
+}
+
+function renderMediaBlock(imgPath, labelTitle) {
+  const clean = normalizeAssetPath(imgPath);
+  if (!clean) {
+    return `<div class="media-empty">尚未綁定 GitHub 圖片／GIF（編輯模式可設定 <code>./assets/gifs/...</code>）</div>`;
+  }
+  const isGif = /\.gif(\?.*)?$/i.test(clean);
+  const src = withVersionParam(clean, guideData.version);
+  const safeCaption = escapeHtml(clean);
+  const safeTitle = escapeHtml(labelTitle);
+  const fallbackId = 'err_' + Math.random().toString(36).slice(2, 9);
+
+  return `
+    <div class="media-box">
+      <img id="${fallbackId}" src="${escapeHtml(src)}" alt="${safeTitle}" loading="lazy"
+           onclick="openLightbox('${escapeHtml(src)}', '${safeTitle} — ${safeCaption}')"
+           onerror="handleImgError(this, '${safeCaption}')">
+      <div class="media-caption">
+        <span>${safeCaption}</span>
+        ${isGif ? '<span class="media-badge">GIF</span>' : '<span class="media-badge">IMG</span>'}
+      </div>
+    </div>
+  `;
+}
+
+function handleImgError(imgEl, pathText) {
+  if (!imgEl || !imgEl.parentElement) return;
+  imgEl.parentElement.innerHTML = `
+    <div class="media-missing">
+      ⚠️ 找不到圖片／GIF：<code>${pathText}</code><br>
+      請確認檔案已上傳至 GitHub 儲存庫且大小寫完全相符。
+    </div>
+  `;
+}
+
+function openLightbox(src, caption) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightboxCaption').textContent = caption;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+function filterBuilds(role, btn) {
+  currentFilter = role;
+  document.querySelectorAll('.filter-chip').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  renderBuilds();
+}
+
+function renderBuilds() {
+  const grid = document.getElementById('buildGrid');
+  const list = guideData.builds.filter(b => currentFilter === 'all' || (b.roles || []).includes(currentFilter));
+  if (!list.length) {
+    grid.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1; text-align:center; padding:36px 0;">此分類目前沒有流派。</p>`;
+    return;
+  }
+  grid.innerHTML = list.map(b => {
+    const roleTags = (b.roles || [])
+      .filter(r => ROLE_LABELS[r])
+      .map(r => `<span class="role-tag">${ROLE_LABELS[r]}</span>`)
+      .join('');
+    return `
+      <div class="build-card">
+        <div>
+          <div class="build-header">
+            <div class="build-title-wrap">
+              <span class="build-title">${escapeHtml(b.name)}</span>
+              ${b.recommended ? '<span class="tag-rec">★ 較優推薦</span>' : ''}
+            </div>
+            <div class="card-actions edit-only" style="display:${editMode ? 'flex' : 'none'}">
+              <button class="icon-btn" onclick="openBuildModal('${b.id}')">✏️ 編輯</button>
+              <button class="icon-btn del" onclick="deleteBuild('${b.id}')">🗑️ 刪除</button>
+            </div>
+          </div>
+          ${roleTags ? `<div class="role-tags">${roleTags}</div>` : ''}
+          <div class="xinfa-list">
+            ${(b.xinfa || []).map(x => `<span class="xinfa-pill">${escapeHtml(x)}</span>`).join('')}
+          </div>
+          ${b.note ? `<div class="build-note">${escapeHtml(b.note)}</div>` : ''}
+        </div>
+        ${renderMediaBlock(b.img, b.name)}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderEditableSection(type, containerId) {
+  const list = guideData[type] || [];
+  const grid = document.getElementById(containerId);
+  if (!list.length) {
+    grid.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1; text-align:center; padding:30px 0;">目前沒有項目。</p>`;
+    return;
+  }
+  grid.innerHTML = list.map(item => {
+    const sideBadge = type === 'positions'
+      ? (item.side === 'def'
+        ? '<span class="pos-side-tag def">防守</span>'
+        : '<span class="pos-side-tag atk">進攻</span>')
+      : '';
+    return `
+      <div class="tactic-item">
+        <div>
+          <div class="tactic-item-header">
+            <h4>${sideBadge}${escapeHtml(item.title)}</h4>
+            <div class="item-actions edit-only" style="display:${editMode ? 'flex' : 'none'}">
+              <button class="icon-btn" onclick="openItemModal('${type}','${item.id}')">✏️ 編輯</button>
+              <button class="icon-btn del" onclick="deleteItem('${type}','${item.id}')">🗑️ 刪除</button>
+            </div>
+          </div>
+          <p>${escapeHtml(item.desc)}</p>
+        </div>
+        ${renderMediaBlock(item.img, item.title)}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderAll() {
+  renderBuilds();
+  renderEditableSection('positions', 'positionsGrid');
+  renderEditableSection('tactics', 'tacticsGrid');
+  renderEditableSection('gear', 'gearGrid');
+  applyEditVisibility();
+}
+
+function applyEditVisibility() {
+  document.getElementById('editorDrawer').classList.toggle('open', editMode);
+  document.getElementById('toggleEditBtn').textContent = editMode ? '🔓 編輯模式：開啟' : '🔒 編輯模式：關閉';
+  document.getElementById('exportConfigBtn').style.display = editMode ? 'inline-block' : 'none';
+  document.querySelectorAll('.edit-only').forEach(el => {
+    el.style.display = el.classList.contains('card-actions') || el.classList.contains('item-actions')
+      ? (editMode ? 'flex' : 'none')
+      : (editMode ? 'inline-block' : 'none');
+  });
+}
+
+function toggleEditMode() {
+  editMode = !editMode;
+  renderAll();
+  showToast(editMode ? '🔓 已開啟編輯模式（改完別忘了下載 guide.json）' : '🔒 已切回訪客唯讀檢視');
+}
+
+function openBuildModal(id = '') {
+  document.getElementById('editBuildId').value = id;
+  if (id) {
+    const b = guideData.builds.find(x => x.id === id);
+    if (!b) return;
+    document.getElementById('buildModalTitle').textContent = '編輯流派';
+    document.getElementById('buildNameInput').value = b.name || '';
+    document.getElementById('buildImgInput').value = b.img || '';
+    document.getElementById('roleOffenseGoose').checked = (b.roles || []).includes('offense_goose');
+    document.getElementById('roleOffenseWall').checked = (b.roles || []).includes('offense_wall');
+    document.getElementById('roleDefenseWall').checked = (b.roles || []).includes('defense_wall');
+    document.getElementById('roleDefenseGoose').checked = (b.roles || []).includes('defense_goose');
+    document.getElementById('roleTreeDef').checked = (b.roles || []).includes('tree_def');
+    document.getElementById('roleTreeStage').checked = (b.roles || []).includes('tree_stage');
+    document.getElementById('buildRecInput').checked = Boolean(b.recommended);
+    document.getElementById('buildXinfaInput').value = (b.xinfa || []).join(', ');
+    document.getElementById('buildNoteInput').value = b.note || '';
+  } else {
+    document.getElementById('buildModalTitle').textContent = '新增流派';
+    document.getElementById('buildNameInput').value = '';
+    document.getElementById('buildImgInput').value = '';
+    ['roleOffenseWall','roleDefenseWall','roleDefenseGoose','roleTreeDef','roleTreeStage'].forEach(id => {
+      document.getElementById(id).checked = false;
+    });
+    document.getElementById('roleOffenseGoose').checked = true;
+    document.getElementById('buildRecInput').checked = false;
+    document.getElementById('buildXinfaInput').value = '';
+    document.getElementById('buildNoteInput').value = '';
+  }
+  document.getElementById('buildModal').classList.add('open');
+}
+
+function saveBuild() {
+  const id = document.getElementById('editBuildId').value;
+  const name = document.getElementById('buildNameInput').value.trim();
+  if (!name) return alert('請輸入流派名稱');
+  const img = document.getElementById('buildImgInput').value.trim();
+  const roles = [];
+  if (document.getElementById('roleOffenseGoose').checked) roles.push('offense_goose');
+  if (document.getElementById('roleOffenseWall').checked) roles.push('offense_wall');
+  if (document.getElementById('roleDefenseWall').checked) roles.push('defense_wall');
+  if (document.getElementById('roleDefenseGoose').checked) roles.push('defense_goose');
+  if (document.getElementById('roleTreeDef').checked) roles.push('tree_def');
+  if (document.getElementById('roleTreeStage').checked) roles.push('tree_stage');
+  if (!roles.length) roles.push('offense_goose');
+
+  const recommended = document.getElementById('buildRecInput').checked;
+  const xinfa = document.getElementById('buildXinfaInput').value.split(/[,，、]/).map(s => s.trim()).filter(Boolean);
+  const note = document.getElementById('buildNoteInput').value.trim();
+
+  if (id) {
+    const b = guideData.builds.find(x => x.id === id);
+    if (b) Object.assign(b, { name, img, roles, recommended, xinfa, note });
+  } else {
+    guideData.builds.push({ id: 'b_' + Date.now(), name, img, roles, recommended, xinfa, note });
+  }
+  guideData.version = new Date().toISOString().slice(0, 10) + '-' + Date.now().toString().slice(-4);
+  closeModal('buildModal');
+  renderAll();
+  showToast('✅ 已更新草稿，請下載 guide.json 推上 GitHub');
+}
+
+function deleteBuild(id) {
+  const b = guideData.builds.find(x => x.id === id);
+  if (!b || !confirm(`確定要刪除流派「${b.name}」嗎？`)) return;
+  guideData.builds = guideData.builds.filter(x => x.id !== id);
+  renderAll();
+  showToast('🗑️ 已從草稿移除');
+}
+
+function openItemModal(type, id = '') {
+  document.getElementById('itemType').value = type;
+  document.getElementById('itemId').value = id;
+  document.getElementById('sideGroup').style.display = type === 'positions' ? 'block' : 'none';
+  if (id) {
+    const item = (guideData[type] || []).find(x => x.id === id);
+    if (!item) return;
+    document.getElementById('itemModalTitle').textContent = '編輯項目';
+    document.getElementById('itemTitleInput').value = item.title || '';
+    document.getElementById('itemImgInput').value = item.img || '';
+    document.getElementById('itemDescInput').value = item.desc || '';
+    if (type === 'positions') document.getElementById('itemSideInput').value = item.side || 'atk';
+  } else {
+    document.getElementById('itemModalTitle').textContent = '新增項目';
+    document.getElementById('itemTitleInput').value = '';
+    document.getElementById('itemImgInput').value = '';
+    document.getElementById('itemDescInput').value = '';
+    if (type === 'positions') document.getElementById('itemSideInput').value = 'atk';
+  }
+  document.getElementById('itemModal').classList.add('open');
+}
+
+function saveItem() {
+  const type = document.getElementById('itemType').value;
+  const id = document.getElementById('itemId').value;
+  const title = document.getElementById('itemTitleInput').value.trim();
+  const img = document.getElementById('itemImgInput').value.trim();
+  const desc = document.getElementById('itemDescInput').value.trim();
+  if (!title) return alert('請輸入標題');
+
+  if (id) {
+    const item = (guideData[type] || []).find(x => x.id === id);
+    if (item) {
+      item.title = title;
+      item.img = img;
+      item.desc = desc;
+      if (type === 'positions') item.side = document.getElementById('itemSideInput').value;
+    }
+  } else {
+    const prefix = type === 'positions' ? 'p_' : (type === 'tactics' ? 't_' : 'g_');
+    const newItem = { id: prefix + Date.now(), title, img, desc };
+    if (type === 'positions') newItem.side = document.getElementById('itemSideInput').value;
+    guideData[type].push(newItem);
+  }
+  guideData.version = new Date().toISOString().slice(0, 10) + '-' + Date.now().toString().slice(-4);
+  closeModal('itemModal');
+  renderAll();
+  showToast('✅ 已更新草稿，請下載 guide.json 推上 GitHub');
+}
+
+function deleteItem(type, id) {
+  const item = (guideData[type] || []).find(x => x.id === id);
+  if (!item || !confirm(`確定要刪除「${item.title}」嗎？`)) return;
+  guideData[type] = guideData[type].filter(x => x.id !== id);
+  renderAll();
+  showToast('🗑️ 已從草稿移除');
+}
+
+function resetToDefault() {
+  if (!confirm('確定要還原為內建預設草稿嗎？')) return;
+  guideData = JSON.parse(JSON.stringify(DEFAULT_GUIDE));
+  renderAll();
+  showToast('↺ 已還原預設草稿');
+}
+
+function downloadGuideJson() {
+  const blob = new Blob([JSON.stringify(guideData, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'guide.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('⬇ 已下載 guide.json，請上傳覆蓋 GitHub 根目錄');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+document.querySelectorAll('.modal-backdrop').forEach(el => {
+  el.addEventListener('click', e => {
+    if (e.target === el) el.classList.remove('open');
+  });
+});
+
+loadGuideFromGitHub();
+</script>
+</body>
+</html>

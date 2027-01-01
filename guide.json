@@ -1,0 +1,32 @@
+{
+  "version": "2026-12-31",
+  "builds": [
+    { "id": "b1", "name": "雙劍 – 血爆流", "roles": ["offense_goose", "offense_wall"], "recommended": true, "xinfa": ["無名心法", "劍氣縱橫", "凝神章", "斷石 / 丹心"], "note": "", "img": "./assets/gifs/dual_blood.gif" },
+    { "id": "b2", "name": "雙劍 – 無名版", "roles": ["offense_goose", "offense_wall"], "recommended": false, "xinfa": ["無名心法", "凝神章", "威猛歌 / 燈兒亮", "斷石 / 易水 / 丹心"], "note": "⚠️ 威猛歌 + 斷石 傷害最高，但需持續使用「陰陽步 + 佩定音（回耐）」，比較吃操作技巧。", "img": "" },
+    { "id": "b3", "name": "無名劍奶", "roles": ["defense_wall", "defense_goose", "tree_def", "tree_stage"], "recommended": false, "xinfa": ["無名心法", "月涌方圓 / 燈兒亮", "丹心", "怒斬馬"], "note": "", "img": "" },
+    { "id": "b4", "name": "純無名", "roles": ["offense_goose", "offense_wall"], "recommended": false, "xinfa": ["無名心法", "月湧", "威猛歌", "千山"], "note": "", "img": "" },
+    { "id": "b5", "name": "翊翊", "roles": ["defense_wall", "defense_goose", "tree_def", "tree_stage"], "recommended": false, "xinfa": ["相和歌", "斷石 / 易水", "風知意", "弦墨篇"], "note": "", "img": "" },
+    { "id": "b6", "name": "進攻威威", "roles": ["offense_goose", "offense_wall"], "recommended": false, "xinfa": ["山河絕韻", "磐石訣", "怒斬馬 / 威猛歌 / 穿喉訣", "丹心"], "note": "", "img": "" },
+    { "id": "b7", "name": "進攻陌九（人牆 / 鵝 階段）", "roles": ["offense_goose", "offense_wall"], "recommended": false, "xinfa": ["山河絕韻", "明晦 / 劍氣縱橫 / 燈兒亮", "怒斬馬", "丹心"], "note": "", "img": "" },
+    { "id": "b8", "name": "防守陌九 / 進攻樹階段陌九", "roles": ["defense_wall", "defense_goose", "tree_def", "tree_stage"], "recommended": false, "xinfa": ["劍氣縱橫", "燈兒亮 / 明晦 / 斷石", "怒斬馬", "丹心"], "note": "", "img": "" },
+    { "id": "b9", "name": "拳甲", "roles": ["offense_goose", "offense_wall"], "recommended": false, "xinfa": ["扶搖直上", "斷石 / 丹心", "明晦", "擒天勢"], "note": "", "img": "" },
+    { "id": "b10", "name": "進攻九九", "roles": ["offense_goose", "offense_wall"], "recommended": false, "xinfa": ["劍氣縱橫", "凝神章", "月湧", "逐狼心經 / 丹心"], "note": "", "img": "" },
+    { "id": "b11", "name": "破竹風", "roles": ["offense_goose", "offense_wall"], "recommended": false, "xinfa": ["忘川絕響", "易水歌 / 丹心", "心彌泥魚", "斷石"], "note": "", "img": "" }
+  ],
+  "positions": [
+    { "id": "p1", "side": "atk", "title": "進攻 — 牆階段站位", "desc": "可於編輯模式補充站位說明與 GitHub 圖片路徑。", "img": "" },
+    { "id": "p2", "side": "atk", "title": "進攻 — 鵝階段站位", "desc": "可於編輯模式補充站位說明與 GitHub 圖片路徑。", "img": "" },
+    { "id": "p3", "side": "atk", "title": "進攻 — 樹階段站位", "desc": "可於編輯模式補充站位說明與 GitHub 圖片路徑。", "img": "" },
+    { "id": "p4", "side": "def", "title": "防守 — 牆階段站位", "desc": "可於編輯模式補充站位說明與 GitHub 圖片路徑。", "img": "" },
+    { "id": "p5", "side": "def", "title": "防守 — 鵝階段站位", "desc": "可於編輯模式補充站位說明與 GitHub 圖片路徑。", "img": "" },
+    { "id": "p6", "side": "def", "title": "防守 — 樹階段站位", "desc": "可於編輯模式補充站位說明與 GitHub 圖片路徑。", "img": "" }
+  ],
+  "tactics": [
+    { "id": "t1", "title": "🏯 屋頂制高點（人牆階段也適用）", "desc": "跳到屋頂等待時機，配合隊友集中開一波爆發，站位較安全且能打中較多敵人。", "img": "./assets/gifs/roof_ult.gif" },
+    { "id": "t2", "title": "🌲 樹頂切入點（抬樹階段）", "desc": "站上樹頂觀察戰況，等待時機直接切入「抬樹」階段進行收割與干擾。", "img": "" }
+  ],
+  "gear": [
+    { "id": "g1", "title": "🛡️ 全武學必帶", "desc": "盔甲：（待補充）", "img": "" },
+    { "id": "g2", "title": "🎵 翊翊（必帶）", "desc": "環：（待補充）\n佩：（待補充）", "img": "" }
+  ]
+}
