@@ -1,5 +1,5 @@
 {
-  "version": "2027-01-02-2352",
+  "version": "2027-01-02-1668",
   "builds": [
     {
       "id": "b1",
@@ -196,6 +196,45 @@
       ],
       "note": "",
       "img": "./assets/gifs/雙刀.png"
+    },
+    {
+      "id": "b_1798885193469",
+      "name": "純奶",
+      "img": "./assets/gifs/純奶.png",
+      "roles": [
+        "offense_goose",
+        "offense_wall",
+        "defense_wall",
+        "defense_goose",
+        "tree_stage"
+      ],
+      "recommended": false,
+      "xinfa": [
+        "君臣藥",
+        "指亥篇註",
+        "千絲蠱",
+        "杏花不見"
+      ],
+      "note": ""
+    },
+    {
+      "id": "b_1798885305396",
+      "name": "輸出奶",
+      "img": "./assets/gifs/輸出奶.png",
+      "roles": [
+        "offense_goose",
+        "defense_wall",
+        "defense_goose",
+        "tree_stage"
+      ],
+      "recommended": false,
+      "xinfa": [
+        "君臣藥",
+        "指亥篇註",
+        "易水歌",
+        "明晦同塵"
+      ],
+      "note": "一直放奇術, 獅吼, 韋坨, 笛子, 一直放!! 把對面控死打死 **進攻人牆用純奶好一點"
     }
   ],
   "positions": [
