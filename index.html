@@ -557,6 +557,7 @@
   <button class="tab-btn active" onclick="switchTab('builds', this)">武學流派配置</button>
   <button class="tab-btn" onclick="switchTab('positions', this)">攻守站位</button>
   <button class="tab-btn" onclick="switchTab('tactics', this)">實戰走位</button>
+  <button class="tab-btn" onclick="switchTab('mechanisms', this)">機制</button>
   <button class="tab-btn" onclick="switchTab('gear', this)">定音, 裝備, 奇術</button>
 </div>
 
@@ -605,7 +606,26 @@
     </div>
   </div>
 
-  <!-- Tab 4: 定音, 裝備, 奇術 -->
+  <!-- Tab 4: 機制 -->
+  <div id="mechanisms" class="section">
+    <div class="tactic-box">
+      <div class="tactic-box-header">
+        <h2>機制（牆 / 鵝 / 樹）</h2>
+        <button class="btn-add-build edit-only" style="display:none" onclick="openItemModal('mechanisms')">＋ 新增機制</button>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span>階段篩選：</span>
+          <button class="filter-chip active" onclick="filterMechanisms('wall', this)">牆階段</button>
+          <button class="filter-chip" onclick="filterMechanisms('goose', this)">鵝階段</button>
+          <button class="filter-chip" onclick="filterMechanisms('tree', this)">樹階段</button>
+        </div>
+      </div>
+      <div class="tactic-grid" id="mechanismsGrid"></div>
+    </div>
+  </div>
+
+  <!-- Tab 5: 定音, 裝備, 奇術 -->
   <div id="gear" class="section">
     <div class="tactic-box">
       <div class="tactic-box-header">
@@ -673,6 +693,14 @@
         <option value="def">防守</option>
       </select>
     </div>
+    <div class="form-group" id="mechanismStageGroup" style="display:none;">
+      <label>機制階段</label>
+      <select id="itemMechanismStageInput">
+        <option value="wall">牆階段</option>
+        <option value="goose">鵝階段</option>
+        <option value="tree">樹階段</option>
+      </select>
+    </div>
     <div class="form-group">
       <label>標題</label>
       <input type="text" id="itemTitleInput">
@@ -705,6 +733,7 @@
 const GUIDE_JSON_URL = './guide.json';
 let editMode = false;
 let currentFilter = 'all';
+let currentMechanismFilter = 'wall';
 
 const ROLE_LABELS = {
   offense_goose: '進攻(鵝)',
@@ -741,6 +770,11 @@ const DEFAULT_GUIDE = {
   tactics: [
     { id: 't1', title: '🏯 屋頂制高點（人牆階段也適用）', desc: '跳到屋頂等待時機，配合隊友集中開一波爆發，站位較安全且能打中較多敵人。', img: '' },
     { id: 't2', title: '🌲 樹頂切入點（抬樹階段）', desc: '站上樹頂觀察戰況，等待時機直接切入「抬樹」階段進行收割與干擾。', img: '' }
+  ],
+  mechanisms: [
+    { id: 'm1', stage: 'wall', title: '牆階段機制', desc: '可於編輯模式補充牆階段機制說明與 GitHub 圖片路徑。', img: '' },
+    { id: 'm2', stage: 'goose', title: '鵝階段機制', desc: '可於編輯模式補充鵝階段機制說明與 GitHub 圖片路徑。', img: '' },
+    { id: 'm3', stage: 'tree', title: '樹階段機制', desc: '可於編輯模式補充樹階段機制說明與 GitHub 圖片路徑。', img: '' }
   ],
   gear: [
     { id: 'g1', title: '🛡️ 全武學必帶', desc: '盔甲：（待補充）', img: '' },
@@ -785,6 +819,7 @@ async function loadGuideFromGitHub() {
       builds: data.builds,
       positions: Array.isArray(data.positions) ? data.positions : [],
       tactics: Array.isArray(data.tactics) ? data.tactics : [],
+      mechanisms: Array.isArray(data.mechanisms) ? data.mechanisms : [],
       gear: Array.isArray(data.gear) ? data.gear : []
     };
     statusEl.textContent = `已同步 guide.json（版本：${guideData.version}）`;
@@ -849,9 +884,16 @@ function switchTab(tabId, btn) {
 
 function filterBuilds(role, btn) {
   currentFilter = role;
-  document.querySelectorAll('.filter-chip').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('#builds .filter-chip').forEach(el => el.classList.remove('active'));
   btn.classList.add('active');
   renderBuilds();
+}
+
+function filterMechanisms(stage, btn) {
+  currentMechanismFilter = stage;
+  document.querySelectorAll('#mechanisms .filter-chip').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  renderEditableSection('mechanisms', 'mechanismsGrid');
 }
 
 function renderBuilds() {
@@ -892,7 +934,10 @@ function renderBuilds() {
 }
 
 function renderEditableSection(type, containerId) {
-  const list = guideData[type] || [];
+  let list = guideData[type] || [];
+  if (type === 'mechanisms') {
+    list = list.filter(item => item.stage === currentMechanismFilter);
+  }
   const grid = document.getElementById(containerId);
   if (!list.length) {
     grid.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1; text-align:center; padding:30px 0;">目前沒有項目。</p>`;
@@ -904,11 +949,14 @@ function renderEditableSection(type, containerId) {
         ? '<span class="pos-side-tag def">防守</span>'
         : '<span class="pos-side-tag atk">進攻</span>')
       : '';
+    const stageBadge = type === 'mechanisms'
+      ? `<span class="role-tag">${item.stage === 'goose' ? '鵝階段' : (item.stage === 'tree' ? '樹階段' : '牆階段')}</span>`
+      : '';
     return `
       <div class="tactic-item">
         <div>
           <div class="tactic-item-header">
-            <h4>${sideBadge}${escapeHtml(item.title)}</h4>
+            <h4>${sideBadge}${stageBadge}${escapeHtml(item.title)}</h4>
             <div class="item-actions edit-only" style="display:${editMode ? 'flex' : 'none'}">
               <button class="icon-btn" onclick="openItemModal('${type}','${item.id}')">✏️ 編輯</button>
               <button class="icon-btn del" onclick="deleteItem('${type}','${item.id}')">🗑️ 刪除</button>
@@ -926,6 +974,7 @@ function renderAll() {
   renderBuilds();
   renderEditableSection('positions', 'positionsGrid');
   renderEditableSection('tactics', 'tacticsGrid');
+  renderEditableSection('mechanisms', 'mechanismsGrid');
   renderEditableSection('gear', 'gearGrid');
   applyEditVisibility();
 }
@@ -1021,6 +1070,7 @@ function openItemModal(type, id = '') {
   document.getElementById('itemType').value = type;
   document.getElementById('itemId').value = id;
   document.getElementById('sideGroup').style.display = type === 'positions' ? 'block' : 'none';
+  document.getElementById('mechanismStageGroup').style.display = type === 'mechanisms' ? 'block' : 'none';
   if (id) {
     const item = (guideData[type] || []).find(x => x.id === id);
     if (!item) return;
@@ -1029,12 +1079,14 @@ function openItemModal(type, id = '') {
     document.getElementById('itemImgInput').value = item.img || '';
     document.getElementById('itemDescInput').value = item.desc || '';
     if (type === 'positions') document.getElementById('itemSideInput').value = item.side || 'atk';
+    if (type === 'mechanisms') document.getElementById('itemMechanismStageInput').value = item.stage || 'wall';
   } else {
     document.getElementById('itemModalTitle').textContent = '新增項目';
     document.getElementById('itemTitleInput').value = '';
     document.getElementById('itemImgInput').value = '';
     document.getElementById('itemDescInput').value = '';
     if (type === 'positions') document.getElementById('itemSideInput').value = 'atk';
+    if (type === 'mechanisms') document.getElementById('itemMechanismStageInput').value = currentMechanismFilter;
   }
   document.getElementById('itemModal').classList.add('open');
 }
@@ -1054,11 +1106,13 @@ function saveItem() {
       item.img = img;
       item.desc = desc;
       if (type === 'positions') item.side = document.getElementById('itemSideInput').value;
+      if (type === 'mechanisms') item.stage = document.getElementById('itemMechanismStageInput').value;
     }
   } else {
-    const prefix = type === 'positions' ? 'p_' : (type === 'tactics' ? 't_' : 'g_');
+    const prefix = type === 'positions' ? 'p_' : (type === 'tactics' ? 't_' : (type === 'mechanisms' ? 'm_' : 'g_'));
     const newItem = { id: prefix + Date.now(), title, img, desc };
     if (type === 'positions') newItem.side = document.getElementById('itemSideInput').value;
+    if (type === 'mechanisms') newItem.stage = document.getElementById('itemMechanismStageInput').value;
     guideData[type].push(newItem);
   }
   guideData.version = new Date().toISOString().slice(0, 10) + '-' + Date.now().toString().slice(-4);

@@ -256,6 +256,29 @@
       "img": "./assets/gifs/樹1.gif"
     }
   ],
+  "mechanisms": [
+    {
+      "id": "m1",
+      "stage": "wall",
+      "title": "牆階段機制",
+      "desc": "可於編輯模式補充牆階段機制說明與 GitHub 圖片路徑。",
+      "img": ""
+    },
+    {
+      "id": "m2",
+      "stage": "goose",
+      "title": "鵝階段機制",
+      "desc": "可於編輯模式補充鵝階段機制說明與 GitHub 圖片路徑。",
+      "img": ""
+    },
+    {
+      "id": "m3",
+      "stage": "tree",
+      "title": "樹階段機制",
+      "desc": "可於編輯模式補充樹階段機制說明與 GitHub 圖片路徑。",
+      "img": ""
+    }
+  ],
   "gear": [
     {
       "id": "g1",
